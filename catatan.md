@@ -1,0 +1,5 @@
+1. Kesalahan AI: Kolom jumlah pada tabel detail_peminjaman bertipe INT bertanda tanpa batasan CHECK sehingga nilai nol atau negatif berpotensi masuk, dan data stok pada tabel buku tidak berkurang untuk buku yang masih dipinjam.
+2. Cara mengetahui: Ditemukan saat menjalankan audit Prompt 2 menggunakan query pengecekan INFORMATION_SCHEMA.TABLE_CONSTRAINTS serta query agregasi peminjaman versus pengembalian pada tabel buku dan detail_peminjaman.
+3. Bukti kejanggalan: Tidak ditemukan constraint CHECK pada database, dan buku id_buku = 8 (One Piece Vol. 1) tercatat memiliki stok 10 padahal 3 salinan masih berstatus belum kembali pada detail_peminjaman id_detail = 9.
+4. Perubahan struktur: Menjalankan ALTER TABLE detail_peminjaman ADD CONSTRAINT chk_detail_jumlah_positif CHECK (jumlah > 0) pada Prompt 3 untuk menjamin jumlah buku yang dipinjam selalu bernilai positif.
+5. Perbaikan data: Menjalankan UPDATE buku SET stok = 7 WHERE id_buku = 8 AND stok = 10 sehingga stok tersedia berubah dari 10 menjadi 7 sesuai selisih salinan yang masih dipinjam.

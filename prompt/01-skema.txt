@@ -1,0 +1,10 @@
+Kamu bekerja di folder ini dan sudah tersambung ke database MySQL project_17250370.
+Tugasmu HANYA membangun database, bukan aplikasi.
+Kasus: Perpustakaan. Penggunanya: Petugas perpustakaan dan anggota. Masalah yang harus dijawab: Pencatatan peminjaman banyak buku dalam satu transaksi serta pengembalian bertahap dan perhitungan denda keterlambatan.
+Kerjakan LANGSUNG di database, bukan sebagai berkas .sql:
+1. minimal 5 tabel InnoDB, PRIMARY KEY di setiap tabel, FOREIGN KEY eksplisit, tipe data tepat (tanggal DATE/DATETIME, uang DECIMAL(12,2), status ENUM atau tabel referensi), minimal satu relasi many-to-many lewat tabel penghubung;
+2. nama tabel dan kolom huruf kecil tanpa spasi, satu gaya sampai selesai;
+3. isi data contoh minimal 10 baris per tabel dan saling terhubung;
+4. tabel induk dibuat lebih dulu daripada tabel anak.
+Larangan: jangan membuat PHP, HTML, JavaScript, atau kode aplikasi apa pun; jangan memakai ORM atau migration; jangan memakai fitur khusus MySQL 8 yang tidak ada di MariaDB.
+Setelah selesai, jalankan SHOW TABLES dan SELECT COUNT(*) untuk setiap tabel, lalu laporkan hasilnya.
