@@ -68,14 +68,15 @@ Seluruh tabel dibangun secara berurutan dari tabel induk ke tabel anak dengan 7 
 ## Struktur Direktori
 
 ```text
-├── catatan.md                  # Ringkasan 5 poin temuan audit dan perbaikan
-├── opencode.json               # Konfigurasi koneksi MCP ke server MySQL lokal
+├── catatan.md                      # Ringkasan 5 poin temuan audit dan perbaikan
+├── opencode.json                   # Konfigurasi koneksi MCP ke server MySQL lokal
 ├── sql/
-│   └── dump.sql                # Hasil ekspor lengkap struktur dan data project_17250370
+│   └── dump.sql                    # Hasil ekspor lengkap struktur dan data project_17250370
 ├── prompt/
-│   ├── 01-skema.txt            # Prompt pembuatan skema & data awal
-│   ├── 02-periksa.txt          # Prompt audit struktur & integritas relasi
-│   └── 03-lanjutan.txt         # Prompt query analitik, ALTER TABLE, dan UPDATE
+│   ├── 01-skema.txt                # Prompt pembuatan skema & data awal
+│   ├── 02-periksa.txt              # Prompt audit struktur & integritas relasi
+│   └── 03-lanjutan.txt             # Prompt query analitik, ALTER TABLE, dan UPDATE
 └── bukti/
-    ├── designer-phpmyadmin.png # Tangkapan layar relasi tabel di phpMyAdmin Designer
-    └── hasil-prompt-3.png      # Tangkapan layar eksekusi query analitik & perbaikan
+    ├── designer-phpmyadmin.png     # Tangkapan layar relasi tabel di phpMyAdmin Designer
+    └── hasil-prompt-3-analitik.png # Gambar tabel hasil query JOIN + GROUP BY + HAVING
+    └── hasil-prompt3-perbaikan.png # Gambar hasil ALTER TABLE CHECK & UPDATE stok
